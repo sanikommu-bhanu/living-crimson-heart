@@ -101,7 +101,7 @@ export const CORE_SIZE_MIN = 0.7;
 export const CORE_SIZE_MAX = 2.6;
 
 // ---- Loop / lifecycle ---------------------------------------------------------
-export const LOOP_ENABLED = true;
+export const LOOP_ENABLED = false;
 export const STEADY_STATE_DURATION = 26; // seconds of beating heart before optional dissolve
 export const DISSOLVE_DURATION = 1.4;
 export const RESET_HOLD_DURATION = 0.35;
