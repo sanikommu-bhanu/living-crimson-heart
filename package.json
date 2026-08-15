@@ -1,0 +1,24 @@
+{
+  "name": "living-crimson-particle-heart",
+  "version": "1.0.0",
+  "description": "A cinematic, real-time particle/filament simulation of a living, beating crimson heart rendered on HTML5 Canvas.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "canvas",
+    "particles",
+    "animation",
+    "heart",
+    "physics-simulation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.4.10"
+  }
+}
