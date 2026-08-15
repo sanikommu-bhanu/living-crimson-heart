@@ -8,7 +8,7 @@ import {
   TRAIL_ALPHA_MIN,
   TRAIL_ALPHA_MAX,
   RED_PALETTE_RGB
-} from './constants.js';
+} from '../constants.js';
 
 export class Renderer {
   constructor(canvas) {

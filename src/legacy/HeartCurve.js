@@ -11,7 +11,7 @@
 // center mass, lower point) so the final heart does not look like evenly
 // spaced dots on a formula.
 
-import { DENSITY_ZONES } from './constants.js';
+import { DENSITY_ZONES } from '../constants.js';
 
 // Raw parametric heart position at parameter t (t in [0, 2*PI]).
 // Returned in "math units" — un-scaled, y is NOT yet flipped for canvas space.

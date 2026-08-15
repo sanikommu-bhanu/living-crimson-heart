@@ -7,7 +7,7 @@
 
 import { ParticleSystem } from './ParticleSystem.js';
 import { PhysicsEngine } from './PhysicsEngine.js';
-import { HeartbeatController } from './HeartbeatController.js';
+import { HeartbeatController } from '../HeartbeatController.js';
 import { Renderer } from './Renderer.js';
 import {
   PARTICLE_COUNT_DESKTOP,
@@ -29,7 +29,7 @@ import {
   FPS_DEGRADE_THRESHOLD,
   FPS_RECOVER_THRESHOLD,
   PARTICLE_STEP
-} from './constants.js';
+} from '../constants.js';
 
 const MAX_DT = 1 / 20; // clamp large gaps (tab-switch, devtools pause, etc.)
 const DISSOLVE_START = TRANSITION_END_TIME + STEADY_STATE_DURATION;
@@ -39,7 +39,7 @@ function isMobileViewport() {
   return Math.min(window.innerWidth, window.innerHeight) < 640 || /Mobi|Android/i.test(navigator.userAgent);
 }
 
-export class AnimationController {
+export class LegacyAnimationController {
   constructor(canvas) {
     this.renderer = new Renderer(canvas);
     this.physics = new PhysicsEngine();

@@ -16,7 +16,7 @@ import {
   GLOW_RADIUS_MIN, GLOW_RADIUS_MAX,
   BEATING_LAYER_EXTRA_PULSE,
   RED_PALETTE_RGB
-} from './constants.js';
+} from '../constants.js';
 import { heartRaw, heartToPixel, densityWeightForT, radialDensityWeight } from './HeartCurve.js';
 
 let particleIdCounter = 0;

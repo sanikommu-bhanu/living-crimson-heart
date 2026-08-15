@@ -11,7 +11,7 @@ import {
   EXPLOSION_ROTATIONAL_FORCE,
   ORBIT_STRENGTH,
   NOISE_STRENGTH
-} from './constants.js';
+} from '../constants.js';
 
 // Cheap deterministic pseudo-noise (no allocations, no Math.random inside
 // the hot loop) used to keep formed particles subtly alive without a full

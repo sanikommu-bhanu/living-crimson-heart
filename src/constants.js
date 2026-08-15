@@ -121,3 +121,96 @@ export const DENSITY_ZONES = {
   lowerPoint: 1.35,
   outerEdge: 0.55
 };
+
+// ============================================================================
+// GPU FILAMENT ENGINE — constants for the WebGL volumetric heart.
+//
+// Everything below drives the GLSL filament shader. Values marked "(GLSL)"
+// are injected verbatim into the shader source at compile time by
+// shaderChunks.js, so this file stays the single source of truth for the
+// simulation numbers even though the math is evaluated on the GPU.
+// ============================================================================
+
+// ---- Quality ladder ---------------------------------------------------------
+// Each rung trades filament count / resolution for frame time. The controller
+// walks down on sustained slow frames and back up when there is headroom.
+export const QUALITY_LEVELS = [
+  { filaments: 2600, renderScale: 1.00, bloomOctaves: 2, noiseOctaves: 2 },
+  { filaments: 2050, renderScale: 0.88, bloomOctaves: 2, noiseOctaves: 2 },
+  { filaments: 1500, renderScale: 0.76, bloomOctaves: 1, noiseOctaves: 1 },
+  { filaments: 1000, renderScale: 0.66, bloomOctaves: 1, noiseOctaves: 1 }
+];
+export const QUALITY_START_DESKTOP = 0;
+export const QUALITY_START_MOBILE = 2;
+
+// Nodes per filament. Baked into the static geometry, so it is chosen once at
+// startup and never changes; filament COUNT is what adapts at runtime.
+export const FILAMENT_NODES_DESKTOP = 34;
+export const FILAMENT_NODES_MOBILE = 24;
+
+// ---- Heart volume (GLSL) ----------------------------------------------------
+// The volume is the 2D parametric heart silhouette lofted along z with a
+// thickness profile, giving a plump 3D body rather than a flat cut-out.
+export const HEART_DEPTH = 0.62;        // max half-thickness in heart units
+export const HEART_TIP_TAPER = 0.34;    // thickness multiplier at the bottom point
+export const HEART_GROOVE_DEPTH = 0.42; // front/back cleft between the lobes
+export const HEART_BODY_EXPONENT = 0.38;// lower = fuller body, rounder rim
+
+// ---- Camera -----------------------------------------------------------------
+export const CAMERA_FOCAL = 4.2;        // perspective focal length in heart units
+export const HEART_FIT_HEIGHT = 0.66;   // fraction of viewport height the heart fills
+export const HEART_FIT_WIDTH = 0.74;    // fraction of viewport width (whichever binds first)
+export const ROTATION_AMPLITUDE = 0.42; // radians of yaw sway
+export const ROTATION_PERIOD = 19.0;    // seconds per full yaw sway cycle
+export const TILT_AMPLITUDE = 0.11;     // radians of pitch bob
+export const TILT_PERIOD = 13.0;
+
+// ---- Living motion (GLSL) ---------------------------------------------------
+export const FLOW_SPEED = 0.42;         // traveling-wave speed along each strand
+export const FLOW_AMPLITUDE = 0.052;    // amplitude of the along-strand ripple
+export const NOISE_AMPLITUDE = 0.075;   // amplitude of volumetric drift noise
+export const NOISE_SCALE = 1.9;         // spatial frequency of the drift noise
+export const NOISE_TIME_SCALE = 0.22;
+export const INTERIOR_FREEDOM = 1.35;   // extra motion allowed to interior fibers
+
+// ---- Beat propagation (GLSL) -----------------------------------------------
+export const PULSE_AMPLITUDE = 0.115;   // radial displacement at full beat
+export const PULSE_WAVE_DELAY = 0.19;   // seconds of delay per heart-unit of radius
+export const PULSE_BRIGHTNESS = 1.25;   // extra emission riding the pulse front
+export const BEAT_CURVE = {             // segment boundaries of the cardiac envelope
+  contractEnd: 0.10,
+  impactEnd: 0.28,
+  expandEnd: 0.72,
+  contractDepth: 0.28,
+  restLevel: 0.08
+};
+
+// ---- Formation timeline (seconds, GLSL) -------------------------------------
+export const GENESIS_IGNITE_END = 0.45;  // tiny dark-red core burns alone until here
+export const GENESIS_BURST_START = 0.42;  // explosive outward fiber motion begins
+export const GENESIS_GATHER_START = 1.05; // curved magnetic gathering begins
+export const GENESIS_GATHER_END = 3.40;   // filament heart fully assembled
+export const GENESIS_BURST_SPEED_MIN = 0.95;
+export const GENESIS_BURST_SPEED_MAX = 2.75;
+export const GENESIS_BURST_DRAG = 2.35;   // higher = burst decelerates sooner
+export const GENESIS_STRETCH_LAG = 0.30;  // per-filament trailing lag -> comet streaks
+export const GENESIS_SWIRL = 1.15;        // radians of curvature in the gather arc
+
+// ---- Rendering --------------------------------------------------------------
+export const FILAMENT_WIDTH = 1.45;      // base ribbon half-width in device px
+export const FILAMENT_WIDTH_MOBILE = 1.15;
+export const LINE_ENERGY = 0.115;        // emission per filament fragment
+export const CORE_SHARPNESS = 3.4;       // cross-section falloff: higher = sharper
+export const DEPTH_FADE = 0.55;          // how much back fibers dim vs front fibers
+export const TRAIL_DECAY = 0.885;        // per-frame @60fps persistence of the trail buffer
+export const TRAIL_DECAY_BEAT = 0.93;    // trails stretch on the beat impact
+export const BLOOM_THRESHOLD = 0.22;
+export const BLOOM_STRENGTH = 0.55;
+export const EXPOSURE = 1.55;
+export const VIGNETTE = 0.34;
+
+// ---- Adaptive performance ----------------------------------------------------
+export const QUALITY_SAMPLE_FRAMES = 45;
+export const QUALITY_DOWN_FPS = 46;
+export const QUALITY_UP_FPS = 58;
+export const QUALITY_HOLD_SECONDS = 2.0;
